@@ -1,8 +1,5 @@
 package cl.brumaaustral.model;
 
-/**
- * Entidad relacionada (C4): Cliente de Bruma Austral.
- */
 public class Cliente {
     private String rut;
     private String nombreCompleto;
