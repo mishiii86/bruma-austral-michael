@@ -1,8 +1,5 @@
 package cl.brumaaustral.model;
 
-/**
- * Clase abstracta base (C1) para todos los pedidos de café.
- */
 public abstract class PedidoCafe implements Preparable {
     private String codigo;
     private String nombreVariedad;
@@ -21,10 +18,8 @@ public abstract class PedidoCafe implements Preparable {
         this.cliente = cliente;
     }
 
-    // Método polimórfico (C2): cada subtipo calcula su precio en CLP
     public abstract int calcularPrecioTotal();
 
-    // Sobrecarga de método : permite calcular precio aplicando un porcentaje de descuento
     public int calcularPrecioTotal(int porcentajeDescuento) {
         int base = calcularPrecioTotal();
         if (porcentajeDescuento <= 0 || porcentajeDescuento > 100) {
