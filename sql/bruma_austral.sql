@@ -4,14 +4,12 @@ CREATE DATABASE IF NOT EXISTS bruma_austral
 
 USE bruma_austral;
 
--- Limpieza previa si se vuelve a ejecutar
 DROP TABLE IF EXISTS pedidos_capsulas;
 DROP TABLE IF EXISTS pedidos_molido;
 DROP TABLE IF EXISTS pedidos_grano;
 DROP TABLE IF EXISTS pedidos;
 DROP TABLE IF EXISTS clientes;
 
--- Entidad relacionada: Cliente (C4)
 CREATE TABLE clientes (
     rut VARCHAR(12) NOT NULL,
     nombre_completo VARCHAR(100) NOT NULL,
@@ -20,7 +18,6 @@ CREATE TABLE clientes (
     PRIMARY KEY (rut)
 ) ENGINE=InnoDB;
 
--- Entidad principal: Pedido de café (C1, C5, C6)
 CREATE TABLE pedidos (
     codigo VARCHAR(10) NOT NULL,
     tipo_pedido ENUM('GRANO', 'MOLIDO', 'CAPSULAS') NOT NULL,
@@ -36,7 +33,6 @@ CREATE TABLE pedidos (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Subtipo 1: Café en grano
 CREATE TABLE pedidos_grano (
     codigo VARCHAR(10) NOT NULL,
     peso_gramos INT NOT NULL,
@@ -47,7 +43,6 @@ CREATE TABLE pedidos_grano (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Subtipo 2: Café molido
 CREATE TABLE pedidos_molido (
     codigo VARCHAR(10) NOT NULL,
     cantidad_bolsas INT NOT NULL,
@@ -58,7 +53,6 @@ CREATE TABLE pedidos_molido (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Subtipo 3: Cápsulas
 CREATE TABLE pedidos_capsulas (
     codigo VARCHAR(10) NOT NULL,
     cantidad_cajas INT NOT NULL,
@@ -69,7 +63,6 @@ CREATE TABLE pedidos_capsulas (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- Datos ficticios iniciales (C8)
 INSERT INTO clientes (rut, nombre_completo, telefono, correo) VALUES
 ('18452310-4', 'Camila Rojas Valdivia', '987654321', 'camila.rojas@correo.cl'),
 ('19334120-K', 'Matías Soto Paredes', '912345678', 'matias.soto@correo.cl'),
