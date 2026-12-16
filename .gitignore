@@ -1,0 +1,20 @@
+# Compilación y Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+*.log
