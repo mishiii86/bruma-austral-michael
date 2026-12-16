@@ -58,7 +58,6 @@ public class MainController {
                     "No se pudieron cargar los pedidos desde MySQL.\n" + e.getMessage());
         }
 
-        // Configurar búsqueda en tiempo real (RF3)
         pedidosFiltrados = new FilteredList<>(repository.getPedidosObservable(), p -> true);
         tablaPedidos.setItems(pedidosFiltrados);
 
@@ -101,7 +100,6 @@ public class MainController {
                 formatoCLP.format(cell.getValue().calcularPrecioTotal())));
     }
 
-    // Requisito I4: Indicadores permanentes actualizados tras cada operación
     private void actualizarIndicadores() {
         lblTotalPedidos.setText(String.valueOf(repository.obtenerCantidadPedidos()));
         lblSumaValor.setText(formatoCLP.format(repository.obtenerSumaValorCalculado()));
