@@ -8,10 +8,9 @@ import java.sql.SQLException;
 public class ConexionDB {
     private static final String URL = "jdbc:mysql://localhost:3306/bruma_austral?useSSL=false&serverTimezone=America/Santiago";
     private static final String USER = "root";
-    private static final String PASSWORD = ""; // Cambia esto si tu MySQL tiene contraseña
+    private static final String PASSWORD = ""; 
 
     private ConexionDB() {
-        // Constructor privado para evitar instanciación
     }
 
     public static Connection getConnection() throws SQLException {
