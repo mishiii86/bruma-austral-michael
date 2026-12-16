@@ -1,6 +1,3 @@
--- Script de Base de Datos - Tostaduría y Tienda de Café Bruma Austral
--- Motor: MySQL 8.x (Normalizado hasta 3FN)
-
 CREATE DATABASE IF NOT EXISTS bruma_austral
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
